@@ -31,12 +31,12 @@ class DynamicArray {
         if (index < 0 || index >= this.count) {
             throw new Error("Индекс вне диапазона");
         }
-        
+
         // Сдвигаем все элементы после удаляемого на одну позицию влево
         for (let i = index; i < this.count - 1; i++) {
             this.array[i] = this.array[i + 1];
         }
-        
+
         // Очищаем последний элемент и уменьшаем счетчик
         this.array[this.count - 1] = undefined;
         this.count--;
@@ -64,22 +64,22 @@ class DynamicArray {
         return this.count === 0;
     }
 
-         // Вставка по индексу
+    // Вставка по индексу
     addAt(index, data) {
         if (index < 0 || index > this.count) {
             throw new Error("Индекс вне диапазона");
         }
-        
+
         // Проверяем, нужно ли увеличить массив
         if (this.count === this.size) {
             this.growSize();
         }
-        
+
         // Сдвигаем все элементы начиная с index вправо
         for (let i = this.count; i > index; i--) {
             this.array[i] = this.array[i - 1];
         }
-        
+
         // Вставляем новый элемент
         this.array[index] = data;
         this.count++;
@@ -98,6 +98,13 @@ class DynamicArray {
         this.removeAt(0);
     }
 
+    print() {
+        console.log("Элементы DynamicArray:")   // вывести элементы массива
+        for (let i = 0; i < da.count; i++) {
+            console.log(da.array[i] + " ");
+        }
+    }
+
 }
 
 let da = new DynamicArray();
@@ -107,40 +114,25 @@ da.add(44);
 da.add(55);
 da.add(66);
 
-console.log("Элементы DynamicArray:")   // вывести элементы массива
-for (let i = 0; i < da.count; i++) {
-    console.log(da.array[i] + " ");
-}
+// Элементы DynamicArray:
+da.print();
+
+// Элементы DynamicArray после удаления всех элементов
+da.clean();
 
 da.removeAt(2);
-console.log("Элементы DynamicArray после удаления по индексу 2:");
-for (let i = 0; i < da.count; i++) {
-    console.log(da.array[i] + " ");
-}
+// Элементы DynamicArray после удаления по индексу 2
+da.print();
 
-// da.clean();
-console.log("Элементы DynamicArray после удаления всех элементов:");
-for (let i = 0; i < da.count; i++) {
-    console.log(da.array[i] + " ");
-}
 
 console.log(da.contains(53));
 console.log(da.isEmpty());
 
 da.addAt(1, 14);
-console.log("Элементы DynamicArray после вставки поиндексу:");
-for (let i = 0; i < da.count; i++) {
-    console.log(da.array[i] + " ");
-}
+da.print();
 
 da.addFirst(35);
-console.log("Элементы DynamicArray после вставки в начало:");
-for (let i = 0; i < da.count; i++) {
-    console.log(da.array[i] + " ");
-}
+da.print();
 
-da.removeFirst(); 
-console.log("Элементы DynamicArray после удаления первого элемента:");
-for (let i = 0; i < da.count; i++) {
-    console.log(da.array[i] + " ");
-}
+da.removeFirst();
+da.print();
